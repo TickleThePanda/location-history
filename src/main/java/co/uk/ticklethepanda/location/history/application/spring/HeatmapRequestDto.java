@@ -1,19 +1,23 @@
 package co.uk.ticklethepanda.location.history.application.spring;
 
-import co.uk.ticklethepanda.location.history.cartograph.heatmap.HeatmapDimensions;
-import co.uk.ticklethepanda.location.history.cartograph.points.latlong.LongLat;
-
 import java.io.Serializable;
 
 public class HeatmapRequestDto implements Serializable {
+
+    private String name;
+
     private Integer width;
     private Integer height;
 
     private Integer pixelSize;
 
-    private Float x;
-    private Float y;
+    private Float longitude;
+    private Float latitude;
     private Float scale;
+
+    public void setName(String name) {
+        this.name = name;
+    }
 
     public void setWidth(Integer width) {
         this.width = width;
@@ -27,16 +31,20 @@ public class HeatmapRequestDto implements Serializable {
         this.pixelSize = pixelSize;
     }
 
-    public void setX(Float x) {
-        this.x = x;
+    public void setLongitude(Float longitude) {
+        this.longitude = longitude;
     }
 
-    public void setY(Float y) {
-        this.y = y;
+    public void setLatitude(Float latitude) {
+        this.latitude = latitude;
     }
 
     public void setScale(Float scale) {
         this.scale = scale;
+    }
+
+    public String getName() {
+        return name;
     }
 
     public Integer getWidth() {
@@ -47,27 +55,19 @@ public class HeatmapRequestDto implements Serializable {
         return height;
     }
 
-    public Float getX() {
-        return x;
+    public Float getLongitude() {
+        return longitude;
     }
 
-    public Float getY() {
-        return y;
+    public Float getLatitude() {
+        return latitude;
     }
 
-    public HeatmapDimensions getSize() {
-        return new HeatmapDimensions(width, height);
-    }
-
-    public LongLat getCenter() {
-        return new LongLat(x, y);
-    }
-
-    public float getScale() {
+    public Float getScale() {
         return scale;
     }
 
-    public int getPixelSize() {
+    public Integer getPixelSize() {
         return pixelSize;
     }
 
